@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>flingor apply ai</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>flingor apply ai</h1>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-profile">Profile & AI</button>
+      <button class="tab-btn" data-tab="tab-jobs">Applied Jobs</button>
+    </div>
+
+    <!-- TAB 1: Profile & AI -->
+    <div id="tab-profile" class="tab-content active">
+      <div class="section">
+        <h2>Profile</h2>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="+1 555 123 4567">
+        </div>
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" placeholder="San Francisco, CA">
+        </div>
+        <div class="form-group">
+          <label for="linkedin">LinkedIn URL</label>
+          <input type="url" id="linkedin" placeholder="https://linkedin.com/in/...">
+        </div>
+        <div class="form-group">
+          <label for="portfolio">Portfolio/Website</label>
+          <input type="url" id="portfolio" placeholder="https://johndoe.com">
+        </div>
+        <div class="form-group">
+          <label for="headline">Headline</label>
+          <input type="text" id="headline" placeholder="Senior Software Engineer">
+        </div>
+        <div class="form-group">
+          <label for="summary">Summary</label>
+          <textarea id="summary" rows="3" placeholder="Brief professional summary..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="rawCv">Raw CV / Experience</label>
+          <textarea id="rawCv" rows="6" placeholder="Paste your full CV or experience here..."></textarea>
+        </div>
+        <button id="btn-save-profile" class="primary-btn">Save Profile</button>
+      </div>
+
+      <div class="section">
+        <h2>Job Context</h2>
+        <button id="btn-scrape-job" class="secondary-btn">Scrape Job Description</button>
+        <div class="form-group">
+          <label for="jobDescription">Job Description</label>
+          <textarea id="jobDescription" rows="5" placeholder="Paste job description here or click Scrape..."></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Cover Letter</h2>
+        <div class="api-key-section">
+          <label for="openaiApiKey">OpenAI API Key (Phase 2)</label>
+          <input type="password" id="openaiApiKey" placeholder="sk-...">
+        </div>
+        <button id="btn-generate-cl" class="action-btn">Generate Cover Letter</button>
+        <div class="form-group">
+          <label for="coverLetter">Cover Letter</label>
+          <textarea id="coverLetter" rows="8" placeholder="Generated cover letter will appear here..."></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>CV Tailoring</h2>
+        <button id="btn-tailor-cv" class="action-btn" style="background-color: #6f42c1;">Tailor CV to Job</button>
+        <div class="form-group">
+          <label for="tailoredCv">Tailored CV Suggestions</label>
+          <textarea id="tailoredCv" rows="8" placeholder="Tailored CV content will appear here..."></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Actions</h2>
+        <button id="btn-autofill" class="primary-btn full-width">Autofill This Page</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: Applied Jobs -->
+    <div id="tab-jobs" class="tab-content">
+      <div class="section">
+        <h2>Add New Job</h2>
+        <button id="btn-prefill-job" class="secondary-btn">Pre-fill from Page</button>
+        <div class="form-group">
+          <label for="jobTitle">Job Title</label>
+          <input type="text" id="jobTitle">
+        </div>
+        <div class="form-group">
+          <label for="jobCompany">Company</label>
+          <input type="text" id="jobCompany">
+        </div>
+        <div class="form-group">
+          <label for="jobUrl">URL</label>
+          <input type="url" id="jobUrl">
+        </div>
+        <div class="form-group">
+          <label for="jobStatus">Status</label>
+          <select id="jobStatus">
+            <option value="Applied">Applied</option>
+            <option value="Interviewing">Interviewing</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="jobNotes">Notes</label>
+          <textarea id="jobNotes" rows="2"></textarea>
+        </div>
+        <button id="btn-add-job" class="primary-btn">Add Job</button>
+      </div>
+
+      <div class="section">
+        <h2>My Applications</h2>
+        <div id="job-list" class="job-list">
+          <!-- Job cards will be injected here -->
+          <div class="empty-state">No jobs tracked yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
