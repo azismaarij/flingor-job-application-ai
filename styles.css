@@ -88,7 +88,9 @@ label {
   font-weight: 500;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
   width: 100%;
   padding: 8px;
   border: 1px solid var(--border-color);
@@ -151,7 +153,7 @@ button {
   border-radius: 6px;
   padding: 10px;
   margin-bottom: 10px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .job-header {
@@ -188,10 +190,25 @@ button {
   font-weight: 600;
 }
 
-.status-applied { background: #e3f2fd; color: #1976d2; }
-.status-interviewing { background: #fff3e0; color: #f57c00; }
-.status-offer { background: #e8f5e9; color: #388e3c; }
-.status-rejected { background: #ffebee; color: #d32f2f; }
+.status-applied {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-interviewing {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.status-offer {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.status-rejected {
+  background: #ffebee;
+  color: #d32f2f;
+}
 
 .delete-btn {
   background: none;
@@ -219,4 +236,19 @@ button {
   background: #f8f9fa;
   border-radius: 4px;
   border: 1px dashed var(--border-color);
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.button-row .action-btn {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.button-row .secondary-btn {
+  flex: 0 0 auto;
 }

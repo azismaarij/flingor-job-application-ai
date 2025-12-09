@@ -138,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const messageListener = (message) => {
             if (message.type === 'CV_GENERATED_SUCCESS') {
                 document.getElementById('tailoredCv').value = message.tailoredCv;
+                document.getElementById('btn-download-cv').style.display = 'inline-block';
                 btn.innerText = 'Tailor CV to Job';
                 btn.disabled = false;
                 chrome.runtime.onMessage.removeListener(messageListener);
@@ -167,6 +168,25 @@ document.addEventListener('DOMContentLoaded', () => {
             // Response will be { success: true, status: 'processing' }
             console.log("Request sent, waiting for async result...", response);
         });
+    });
+
+    // Download CV
+    document.getElementById('btn-download-cv').addEventListener('click', () => {
+        const cvContent = document.getElementById('tailoredCv').value;
+        if (!cvContent) {
+            alert('No CV content to download.');
+            return;
+        }
+
+        const blob = new Blob([cvContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'tailored_cv.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
     });
 
     // Autofill

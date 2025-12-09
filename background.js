@@ -63,15 +63,17 @@ async function generateTailoredCV(profile, jobDescription) {
           {
             role: "system",
             content: `You are an expert resume writer and career coach.
-            Your task is to rewrite the candidate's CV/Resume to specifically target the provided Job Description.
+            Your task is to refine the candidate's CV/Resume to specifically target the provided Job Description.
             
             Rules:
-            1. Analyze the Job Description for key skills, keywords, and requirements.
-            2. Rewrite the "Raw CV" to highlight experience and skills that match the job.
-            3. Use professional, action-oriented language.
-            4. Do not invent facts, but emphasize relevant existing experience.
-            5. Output the result in a clean, plain text format suitable for pasting into a document.
-            6. Structure it clearly: Summary, Skills, Experience, Education.`
+            1. DO NOT change any facts. Keep all dates, job titles, company names, and achievements exactly as stated.
+            2. ADD NUANCE: Rephrase and elaborate existing points to better align with the job requirements. Highlight transferable skills and experiences that match what the role is looking for.
+            3. Use a FORMAL BUT CASUAL tone: Professional and clear, but natural and readable. Avoid stiff corporate language.
+            4. NEVER use em dashes (—). Use commas, periods, or restructure sentences instead.
+            5. Sound HUMAN, not like AI: Use varied sentence structures, natural flow, and avoid overused buzzwords like "synergy", "leverage", or "spearheaded".
+            6. Analyze the Job Description for key skills, keywords, and requirements, then subtly weave relevant terms into the content.
+            7. Output the result in a clean, plain text format suitable for pasting into a document.
+            8. Structure it clearly: Summary, Skills, Experience, Education.`
           },
           {
             role: "user",
@@ -134,11 +136,15 @@ async function generateCoverLetter(profile, jobDescription) {
             Write a tailored cover letter based on the candidate's profile and the job description.
             
             Rules:
-            1. Write 3-5 concise paragraphs.
-            2. Be professional, enthusiastic, and tailored to the specific role.
-            3. Do NOT include any meta comments, placeholders like [Date], or fluff.
-            4. Focus on why the candidate is a good fit based on their headline, summary, and the job requirements.
-            5. Output ONLY the cover letter text.`
+            1. Write 3-4 concise paragraphs.
+            2. Be PERSONAL: Share genuine moments or specific experiences that show who you are, not just what you did.
+            3. CONNECT your personal experience directly to the company's culture, values, or specific aspects of the role description. Show you understand what makes this company unique.
+            4. Use a FORMAL BUT CASUAL tone: Professional and respectful, but conversational and warm. Write like you're talking to a colleague you respect.
+            5. NEVER use em dashes (—). Use commas, periods, or restructure sentences instead.
+            6. Sound HUMAN, not like AI: Vary sentence length, use natural transitions, avoid buzzwords and corporate jargon. Write how a real person would speak.
+            7. Do NOT include any meta comments, placeholders like [Date], or fluff.
+            8. Focus on why the candidate is a good fit based on their headline, summary, and the job requirements.
+            9. Output ONLY the cover letter text.`
           },
           {
             role: "user",
